@@ -1,0 +1,171 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: #4b7c85;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.form-header {
+    background: #eef0f2;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.form-header h1 {
+    color: #666;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.account-form {
+    padding: 35px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group > label {
+    color: #36ae9c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #bbb;
+}
+
+select {
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    color: #555;
+    font-size: 16px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 400;
+}
+
+.income-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+input[type="range"] {
+    flex: 1;
+    accent-color: #aaa;
+}
+
+#income-value {
+    background: #32b49e;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+input[type="file"] {
+    font-size: 16px;
+}
+
+.form-footer {
+    background: #eef0f2;
+    border-top: 1px solid #ddd;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-footer button {
+    background: #2bb69f;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form-footer button:hover {
+    background: #249d89;
+}
+
+#acknowledgement {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .account-form {
+        padding: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+}
