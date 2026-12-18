@@ -1,0 +1,185 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #a832ed, #20c5d5, #586eea);
+  padding: 10px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  min-height: 725px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 48px 45px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.login-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 38px;
+}
+
+.status-msg {
+  display: none;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.status-msg.success,
+.status-msg.error {
+  display: block;
+}
+
+.status-msg.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-msg.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #ddd;
+  padding: 8px 10px;
+}
+
+.input-wrapper i {
+  color: #aaa;
+  margin-right: 12px;
+  font-size: 15px;
+}
+
+.input-wrapper input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: #555;
+  background: transparent;
+}
+
+.input-wrapper input::placeholder {
+  color: #aaa;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-top: 10px;
+  margin-bottom: 28px;
+}
+
+.forgot-password a {
+  text-decoration: none;
+  color: #555;
+  font-size: 12px;
+}
+
+.login-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(to right, #19d4d1, #e000df);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+.signup-section {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.signup-text {
+  font-size: 12px;
+  color: #555;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 21px;
+  text-decoration: none;
+}
+
+.social-btn[data-provider="Facebook"] {
+  background: #3b5998;
+}
+
+.social-btn[data-provider="Twitter"] {
+  background: #1da1f2;
+}
+
+.social-btn[data-provider="Google"] {
+  background: #e74c3c;
+}
+
+.bottom-signup {
+  text-align: center;
+  margin-top: 130px;
+}
+
+.signup-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #333;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+@media (max-width: 450px) {
+  .login-card {
+    padding: 40px 25px;
+  }
+}

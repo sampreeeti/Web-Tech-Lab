@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6.5.1 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div class="login-card">
+    <h2 class="login-title" id="form-title">Login</h2>
+
+    <!-- Feedback Banner -->
+    <div id="status-msg" class="status-msg"></div>
+
+    <form id="auth-form">
+      <!-- Username Field -->
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <input type="text" id="username" name="username" placeholder="Type your username" required>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="input-group" style="margin-bottom: 0;">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <input type="password" id="password" name="password" placeholder="Type your password" required>
+        </div>
+      </div>
+
+      <!-- Forgot Password -->
+      <div class="forgot-password" id="forgot-container">
+        <a href="#" id="forgot-link">Forgot password?</a>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="login-btn" id="submit-btn">LOGIN</button>
+    </form>
+
+    <!-- Social Login Section -->
+    <div class="signup-section">
+      <p class="signup-text">Or Sign Up Using</p>
+      <div class="social-icons">
+        <a href="#" class="social-btn" data-provider="Facebook" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-btn" data-provider="Twitter" aria-label="Twitter">
+          <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-btn" data-provider="Google" aria-label="Google">
+          <i class="fa-brands fa-google" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <!-- Bottom Sign Up / Login Toggle Link -->
+      <div class="bottom-signup">
+        <p class="signup-text" id="bottom-prompt">Or Sign Up Using</p>
+        <a href="#" class="signup-link" id="toggle-mode-link">SIGN UP</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('auth-form');
+    const formTitle = document.getElementById('form-title');
+    const submitBtn = document.getElementById('submit-btn');
+    const toggleLink = document.getElementById('toggle-mode-link');
+    const bottomPrompt = document.getElementById('bottom-prompt');
+    const forgotContainer = document.getElementById('forgot-container');
+    const forgotLink = document.getElementById('forgot-link');
+    const statusMsg = document.getElementById('status-msg');
+    const socialBtns = document.querySelectorAll('.social-btn');
+
+    let isSignUp = false;
+
+    function showMessage(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.className = 'status-msg ' + type;
+    }
+
+    function clearMessage() {
+      statusMsg.textContent = '';
+      statusMsg.className = 'status-msg';
+    }
+
+    toggleLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      clearMessage();
+      isSignUp = !isSignUp;
+
+      if (isSignUp) {
+        formTitle.textContent = 'Sign Up';
+        submitBtn.textContent = 'SIGN UP';
+        bottomPrompt.textContent = 'Already have an account?';
+        toggleLink.textContent = 'LOGIN';
+        forgotContainer.style.visibility = 'hidden';
+      } else {
+        formTitle.textContent = 'Login';
+        submitBtn.textContent = 'LOGIN';
+        bottomPrompt.textContent = 'Or Sign Up Using';
+        toggleLink.textContent = 'SIGN UP';
+        forgotContainer.style.visibility = 'visible';
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const users = JSON.parse(localStorage.getItem('demo_users') || '{}');
+
+      if (isSignUp) {
+        if (users[username]) {
+          showMessage('Username already exists. Choose another.', 'error');
+          return;
+        }
+        users[username] = password;
+        localStorage.setItem('demo_users', JSON.stringify(users));
+        form.reset();
+        toggleLink.click();
+        showMessage(`Account created for "${username}"! You can now log in.`, 'success');
+      } else {
+        if (users[username] && users[username] === password) {
+          showMessage(`Welcome back, ${username}! Login successful.`, 'success');
+          form.reset();
+        } else {
+          showMessage('Invalid username or password. Try signing up first!', 'error');
+        }
+      }
+    });
+
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim() || prompt('Enter your username to reset password:');
+      if (username) {
+        showMessage(`Password reset instructions sent for "${username}".`, 'success');
+      }
+    });
+
+    socialBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const provider = btn.dataset.provider;
+        showMessage(`Redirecting to ${provider} authentication...`, 'success');
+      });
+    });
+  </script>
+</body>
+</html>
